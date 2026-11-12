@@ -7,24 +7,32 @@ public class Clientes {
 
     //Creo los atributos de clientes 
     private String nombre;
-    private double Documento;
+    private int dni;
     private String formaDePago;
     private String Direccion; 
     private LinkedList <Envio> envios; //lista enlazada hago referencia a la clase existente
 
 
-    public Clientes (String nombre, double Documento, String formaDePago, String Direccion) {
+    public Clientes (String nombre, int dni, String formaDePago, String Direccion) {
         this.nombre = nombre;
-        this.Documento = Documento;
+        this.dni = dni;
         this.formaDePago = formaDePago;
         this.Direccion = Direccion; 
         this.envios= new LinkedList<>();
     };
 
+    public int getDni() {
+        return dni;
+    }
+
 
     //Se guarda cada envio realizado por el cliente en la lista creada. 
-    public void agregarEnvio( Envio envio) {// En el parametro Envio hago referencia al tipo de instancia que va a recbiri el metodo. 
-    envios.add(envio);
+    public void agregarEnvio( Envio envio) {
+        if (envio == null) {
+            throw new IllegalArgumentException("El envío no puede ser null.");
+        }
+        envio.validarRegistro();
+        envios.add(envio);
     }
 
     public String  pagoDeEnvio(){          
@@ -34,7 +42,6 @@ public class Clientes {
     
 
 };
-
 
 
 
